@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolutions - Sistema Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ========== PÁGINA PÚBLICA ========== */
+        .public-site {
+            display: block;
+        }
+
+        .public-site.hidden {
+            display: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .admin-access {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .services {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #667eea;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* ========== CHATBOT WIDGET ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 12px;
+            height: 12px;
+            background: #f44336;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: none;
+        }
+
+        .notification-dot.active {
+            display: block;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background: white;
+            margin-right: auto;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.operator {
+            background: #4CAF50;
+            color: white;
+            margin-left: auto;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 10px;
+            width: 60px;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            margin-left: 0.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* ========== PANEL DE ADMINISTRACIÓN ========== */
+        .admin-panel {
+            display: none;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .status-badge {
+            background: #4CAF50;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            height: calc(100vh - 70px);
+        }
+
+        .conversations-sidebar {
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .notification-badge {
+            background: #f44336;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .conversation-item {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .conversation-item:hover {
+            background: #f9f9f9;
+        }
+
+        .conversation-item.active {
+            background: #e8f0fe;
+            border-left: 3px solid #667eea;
+        }
+
+        .conversation-item.unread {
+            background: #fff3e0;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .time-stamp {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .last-message {
+            font-size: 0.9rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-header {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            background: #f9fafb;
+        }
+
+        .admin-message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .admin-message.client {
+            flex-direction: row;
+        }
+
+        .admin-message.operator {
+            flex-direction: row-reverse;
+        }
+
+        .message-bubble {
+            padding: 1rem;
+            border-radius: 10px;
+            max-width: 60%;
+        }
+
+        .admin-message.client .message-bubble {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .admin-message.operator .message-bubble {
+            background: #667eea;
+            color: white;
+        }
+
+        .reply-area {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+        }
+
+        .quick-replies {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-reply-btn {
+            padding: 0.5rem 1rem;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .quick-reply-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .input-container textarea {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: none;
+            font-family: inherit;
+            min-height: 50px;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+            .conversations-sidebar {
+                display: none;
+            }
+            .chatbot-container {
+                width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SITIO WEB PÚBLICO ========== -->
+    <div class="public-site" id="publicSite">
+        <header>
+            <nav>
+                <div class="logo">🖥️ TechSolutions</div>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a class="admin-access" id="adminAccessBtn">👤 Admin</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero" id="inicio">
+            <h1>Soluciones Informáticas Profesionales</h1>
+            <p>Transformamos tu negocio con tecnología de vanguardia</p>
+            <button class="btn">Solicitar Cotización</button>
+        </section>
+
+        <section class="services" id="servicios">
+            <h2>Nuestros Servicios</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Desarrollo Web</h3>
+                    <p>Creamos sitios web modernos, responsivos y optimizados para tu negocio.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>Cloud Computing</h3>
+                    <p>Migramos y gestionamos tu infraestructura en la nube de forma segura.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Ciberseguridad</h3>
+                    <p>Protegemos tus datos y sistemas contra amenazas digitales.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Apps Móviles</h3>
+                    <p>Desarrollamos aplicaciones móviles para iOS y Android.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Implementamos soluciones de IA para automatizar procesos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Soporte Técnico</h3>
+                    <p>Mantenimiento y soporte técnico 24/7 para tu tranquilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contacto">
+            <p>© 2024 TechSolutions. Todos los derechos reservados.</p>
+            <p>📧 contacto@techsolutions.com | 📞 +51 999 888 777</p>
+        </footer>
+
+        <!-- Chatbot Widget -->
+        <button class="chatbot-button" id="chatbotBtn">
+            💬
+            <span class="notification-dot" id="notificationDot"></span>
+        </button>
+        
+        <div class="chatbot-container" id="chatbot">
+            <div class="chatbot-header">
+                <h3>Asistente Virtual</h3>
+                <button class="close-chat" id="closeChat">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message bot">
+                    ¡Hola! 👋 Soy tu asistente virtual de TechSolutions. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Escribe tu mensaje...">
+                <button id="sendBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PANEL DE ADMINISTRACIÓN ========== -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h1>🎯 Panel de Administración</h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="status-badge">
+                    <span>●</span> En línea
+                </div>
+                <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div class="admin-container">
+            <div class="conversations-sidebar">
+                <div class="sidebar-header">
+                    <h2>Conversaciones</h2>
+                    <span class="notification-badge" id="unreadCount">0</span>
+                </div>
+                <div id="conversationsList"></div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header" id="adminChatHeader" style="display: none;">
+                    <div>
+                        <div class="user-name" id="currentUser">Usuario</div>
+                        <div style="font-size: 0.85rem; color: #999;">Conversación activa</div>
+                    </div>
+                </div>
+
+                <div class="messages-container" id="adminMessagesContainer">
+                    <div class="empty-state">
+                        <div style="font-size: 4rem;">💬</div>
+                        <h3>Selecciona una conversación</h3>
+                        <p>Elige un chat de la barra lateral para comenzar</p>
+                    </div>
+                </div>
+
+                <div class="reply-area" id="adminReplyArea" style="display: none;">
+                    <div class="quick-replies">
+                        <button class="quick-reply-btn" onclick="insertQuickReply('¡Hola! ¿En qué puedo ayudarte?')">👋 Saludo</button>
+                        <button class="quick-reply-btn" onclick="insertQuickReply('Déjame verificar esa información...')">🔍 Verificando</button>
+                        <button class="quick-reply-btn" onclick="insertQuickReply('Un momento, te contacto con un especialista.')">👨‍💼 Especialista</button>
+                        <button class="quick-reply-btn" onclick="insertQuickReply('¿Hay algo más en lo que pueda ayudarte?')">❓ Más ayuda</button>
+                    </div>
+                    <div class="input-container">
+                        <textarea id="operatorInput" placeholder="Escribe tu respuesta..."></textarea>
+                        <button class="send-btn" id="sendOperatorBtn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== SISTEMA DE ALMACENAMIENTO LOCAL ==========
+        class ChatStorage {
+            static saveConversation(userId, message) {
+                const conversations = this.getConversations();
+                let conversation = conversations.find(c => c.userId === userId);
+                
+                if (!conversation) {
+                    conversation = {
+                        id: 'conv_' + Date.now(),
+                        userId: userId,
+                        userName: 'Usuario ' + (conversations.length + 1),
+                        messages: [],
+                        unread: 0,
+                        lastActivity: new Date().toISOString()
+                    };
+                    conversations.push(conversation);
+                }
+                
+                const newMessage = {
+                    id: 'msg_' + Date.now(),
+                    text: message.text,
+                    sender: message.sender,
+                    timestamp: new Date().toISOString()
+                };
+                
+                conversation.messages.push(newMessage);
+                conversation.lastMessage = message.text;
+                conversation.lastActivity = new Date().toISOString();
+                
+                if (message.sender === 'client') {
+                    conversation.unread++;
+                }
+                
+                localStorage.setItem('chatbot_conversations', JSON.stringify(conversations));
+                
+                if (message.sender === 'client') {
+                    this.notifyAdmin();
+                }
+                
+                return conversation;
+            }
+            
+            static getConversations() {
+                const data = localStorage.getItem('chatbot_conversations');
+                return data ? JSON.parse(data) : [];
+            }
+            
+            static getConversation(conversationId) {
+                const conversations = this.getConversations();
+                return conversations.find(c => c.id === conversationId);
+            }
+            
+            static markAsRead(conversationId) {
+                const conversations = this.getConversations();
+                const conv = conversations.find(c => c.id === conversationId);
+                if (conv) {
+                    conv.unread = 0;
+                    localStorage.setItem('chatbot_conversations', JSON.stringify(conversations));
+                }
+            }
+            
+            static notifyAdmin() {
+                window.dispatchEvent(new CustomEvent('newClientMessage'));
+            }
+            
+            static getUserId() {
+                let userId = localStorage.getItem('chatbot_userId');
+                if (!userId) {
+                    userId = 'user_' + Date.now();
+                    localStorage.setItem('chatbot_userId', userId);
+                }
+                return userId;
+            }
+        }
+
+        // ========== CHATBOT DEL SITIO PÚBLICO ==========
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbot = document.getElementById('chatbot');
+        const closeChat = document.getElementById('closeChat');
+        const sendBtn = document.getElementById('sendBtn');
+        const userInput = document.getElementById('userInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const notificationDot = document.getElementById('notificationDot');
+
+        const userId = ChatStorage.getUserId();
+
+        chatbotBtn.addEventListener('click', () => {
+            chatbot.classList.toggle('active');
+            notificationDot.classList.remove('active');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatbot.classList.remove('active');
+        });
+
+        function sendClientMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+
+            addMessageToUI(message, 'user');
+            userInput.value = '';
+
+            ChatStorage.saveConversation(userId, {
+                text: message,
+                sender: 'client'
+            });
+
+            typingIndicator.classList.add('active');
+
+            setTimeout(() => {
+                typingIndicator.classList.remove('active');
+                const response = getBotResponse(message);
+                addMessageToUI(response, 'bot');
+                
+                ChatStorage.saveConversation(userId, {
+                    text: response,
+                    sender: 'bot'
+                });
+            }, 1000);
+        }
+
+        function addMessageToUI(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            
+            const time = new Date().toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            messageDiv.innerHTML = `
+                ${text}
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            const responses = {
+                'hola': '¡Hola! 😊 ¿Cómo puedo ayudarte con nuestros servicios?',
+                'servicios': 'Ofrecemos: Desarrollo Web 💻, Cloud Computing ☁️, Ciberseguridad 🔒, Apps Móviles 📱, IA 🤖 y Soporte Técnico 🛠️. ¿Sobre cuál te gustaría saber más?',
+                'precio': 'Nuestros precios varían según el proyecto. ¿Te gustaría agendar una consulta gratuita? 📅',
+                'contacto': 'Puedes contactarnos al +51 999 888 777 o escribirnos a contacto@techsolutions.com 📧',
+                'horario': 'Estamos disponibles de Lunes a Viernes de 9:00 AM a 6:00 PM. ¡Soporte técnico 24/7! ⏰',
+                'web': 'Creamos sitios web modernos, responsivos y optimizados para SEO. ¿Necesitas un sitio web? 🌐',
+                'app': 'Desarrollamos aplicaciones móviles nativas e híbridas para iOS y Android. 📱',
+                'operador': 'Conectándote con un operador humano. Un momento por favor... 👨‍💼',
+                'default': 'Interesante pregunta. Un asesor especializado puede ayudarte mejor. ¿Te gustaría que te contactemos? 😊'
+            };
+
+            for (let key in responses) {
+                if (lowerMessage.includes(key)) {
+                    return responses[key];
+                }
+            }
+            
+            return responses['default'];
+        }
+
+        sendBtn.addEventListener('click', sendClientMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendClientMessage();
+        });
+
+        window.addEventListener('operatorMessage', (e) => {
+            if (e.detail.userId === userId) {
+                addMessageToUI(e.detail.message, 'operator');
+                if (!chatbot.classList.contains('active')) {
+                    notificationDot.classList.add('active');
+                }
+            }
+        });
+
+        // ========== PANEL DE ADMINISTRACIÓN ==========
+        let activeConversation = null;
+        let adminActive = false;
+
+        document.getElementById('adminAccessBtn').addEventListener('click', showAdminLogin);
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('sendOperatorBtn').addEventListener('click', sendOperatorMessage);
+
+        function showAdminLogin() {
+            const password = prompt('Ingresa la contraseña de administrador:');
+            if (password === 'admin123') {
+                document.getElementById('publicSite').classList.add('hidden');
+                document.getElementById('adminPanel').classList.add('active');
+                adminActive = true;
+                loadAdminConversations();
+                startAutoRefresh();
+            } else if (password !== null) {
+                alert('Contraseña incorrecta');
+            }
+        }
+
+        function logout() {
+            document.getElementById('publicSite').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.remove('active');
+            adminActive = false;
+            activeConversation = null;
+        }
+
+        function loadAdminConversations() {
+            const conversations = ChatStorage.getConversations();
+            const list = document.getElementById('conversationsList');
+            list.innerHTML = '';
+
+            let totalUnread = 0;
+
+            conversations.sort((a, b) => new Date(b.lastActivity) - new Date(a.lastActivity));
+
+            conversations.forEach(conv => {
+                totalUnread += conv.unread;
+                
+                const div = document.createElement('div');
+                div.className = `conversation-item ${conv.unread > 0 ? 'unread' : ''}`;
+                div.onclick = () => openConversation(conv.id);
+                
+                const time = formatTime(conv.lastActivity);
+                
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span class="user-name">${conv.userName}</span>
+                        <span class="time-stamp">${time}</span>
+                    </div>
+                    <div class="last-message">${conv.lastMessage || 'Sin mensajes'}</div>
+                    ${conv.unread > 0 ? `<div style="margin-top: 0.5rem;"><span class="notification-badge">${conv.unread}</span></div>` : ''}
+                `;
+                
+                list.appendChild(div);
+            });
+
+            document.getElementById('unreadCount').textContent = totalUnread;
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffHours = (now - date) / (1000 * 60 * 60);
+            
+            if (diffHours < 1) {
+                return 'Hace un momento';
+            } else if (diffHours < 24) {
+                return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+            } else {
+                return date.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+            }
+        }
+
+        function openConversation(conversationId) {
+            activeConversation = ChatStorage.getConversation(conversationId);
+            if (!activeConversation) return;
+
+            ChatStorage.markAsRead(conversationId);
+
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            document.getElementById('adminChatHeader').style.display = 'block';
+            document.getElementById('adminReplyArea').style.display = 'block';
+
+            document.getElementById('currentUser').textContent = activeConversation.userName;
+
+            loadAdminMessages();
+            loadAdminConversations();
+        }
+
+        function loadAdminMessages() {
+            const container = document.getElementById('adminMessagesContainer');
+            container.innerHTML = '';
+
+            activeConversation.messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `admin-message ${msg.sender}`;
+                
+                const time = new Date(msg.timestamp).toLocaleTimeString('es-ES', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                messageDiv.innerHTML = `
+                    <div class="message-bubble">
+                        ${msg.text}
+                        <div style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.3rem;">${time}</div>
+                    </div>
+                `;
+                
+                container.appendChild(messageDiv);
+            });
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function insertQuickReply(text) {
+            document.getElementById('operatorInput').value = text;
+        }
+
+        function sendOperatorMessage() {
+            const input = document.getElementById('operatorInput');
+            const text = input.value.trim();
+            
+            if (!text || !activeConversation) return;
+
+            ChatStorage.saveConversation(activeConversation.userId, {
+                text: text,
+                sender: 'operator'
+            });
+
+            activeConversation = ChatStorage.getConversation(activeConversation.id);
+
+            input.value = '';
+
+            loadAdminMessages();
+            loadAdminConversations();
+
+            window.dispatchEvent(new CustomEvent('operatorMessage', {
+                detail: {
+                    userId: activeConversation.userId,
+                    message: text
+                }
+            }));
+        }
+
+        document.getElementById('operatorInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendOperatorMessage();
+            }
+        });
+
+        function startAutoRefresh() {
+            setInterval(() => {
+                if (adminActive) {
+                    const prevConv = activeConversation;
+                    loadAdminConversations();
+                    if (prevConv) {
+                        activeConversation = ChatStorage.getConversation(prevConv.id);
+                        if (activeConversation) {
+                            loadAdminMessages();
+                        }
+                    }
+                }
+            }, 3000);
+        }
+
+        window.addEventListener('newClientMessage', () => {
+            if (adminActive) {
+                loadAdminConversations();
+                if (activeConversation) {
+                    const updated = ChatStorage.getConversation(activeConversation.id);
+                    if (updated) {
+                        activeConversation = updated;
+                        loadAdminMessages();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
